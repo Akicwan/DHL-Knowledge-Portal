@@ -3,9 +3,13 @@
 import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import { supabase } from "../../lib/supabase";
+import { useSettings } from "../context/SettingsContext";
+import { useRouter } from "next/navigation";
+
 
 function timeAgo(dateStr) {
-  const diff = (Date.now() - new Date(dateStr)) / 1000;
+  const localDate = new Date(dateStr + "Z");
+const diff = (Date.now() - localDate.getTime()) / 1000;
   if (diff < 3600)  return `${Math.floor(diff / 60)}m ago`;
   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
   return `${Math.floor(diff / 86400)}d ago`;
@@ -20,11 +24,35 @@ export default function Dashboard() {
   });
   const [recentActivity, setRecentActivity] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { settings } = useSettings();
+  const router = useRouter();
 
-  useEffect(() => {
+ useEffect(() => {
+  const checkAuth = async () => {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    if (!session) {
+      router.replace("/login");
+      return;
+    }
+
     fetchDashboardData();
-  }, []);
+  };
 
+  checkAuth();
+}, []);
+
+useEffect(() => {
+  if (!settings.autoRefresh) return;
+
+  const interval = setInterval(() => {
+    fetchDashboardData();
+  }, 5000);
+
+  return () => clearInterval(interval);
+}, [settings.autoRefresh]);
   const fetchDashboardData = async () => {
     setLoading(true);
 
@@ -39,7 +67,10 @@ export default function Dashboard() {
       supabase.from("raw_inputs").select("*", { count: "exact", head: true }),
       supabase.from("raw_inputs").select("*", { count: "exact", head: true }).eq("status", "pending"),
       supabase.from("raw_inputs").select("*", { count: "exact", head: true }).eq("status", "completed"),
-      supabase.from("articles").select("*", { count: "exact", head: true }),
+      supabase
+  .from("raw_inputs")
+  .select("*", { count: "exact", head: true })
+  .not("generated_article", "is", null),
       supabase.from("raw_inputs").select("id, file_name, document_type, status, input_type, created_at").order("created_at", { ascending: false }).limit(5),
     ]);
 

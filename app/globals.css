@@ -24,3 +24,80 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── Dark mode global overrides ─────────────────────────── */
+
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Backgrounds */
+html.dark .bg-slate-50  { background-color: #0f172a !important; }
+html.dark .bg-white     { background-color: #1e293b !important; }
+html.dark .bg-slate-100 { background-color: #1e293b !important; }
+
+/* Topbar / sticky bars */
+html.dark .sticky { background-color: #1e293b !important; }
+
+/* Text */
+html.dark .text-slate-900 { color: #f1f5f9 !important; }
+html.dark .text-slate-800 { color: #e2e8f0 !important; }
+html.dark .text-slate-700 { color: #cbd5e1 !important; }
+html.dark .text-slate-600 { color: #94a3b8 !important; }
+html.dark .text-slate-500 { color: #64748b !important; }
+html.dark .text-slate-400 { color: #475569 !important; }
+
+/* Borders */
+html.dark .border-slate-200 { border-color: #334155 !important; }
+html.dark .border-slate-100 { border-color: #1e293b  !important; }
+
+/* Dividers */
+html.dark .divide-slate-100 > * + * { border-color: #1e293b !important; }
+
+/* Inputs and selects */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #475569 !important; }
+
+/* Table-like rows hover */
+html.dark .hover\:bg-slate-50:hover { background-color: #334155 !important; }
+
+/* Scrollbar */
+html.dark ::-webkit-scrollbar       { width: 6px; height: 6px; }
+html.dark ::-webkit-scrollbar-track { background: #1e293b; }
+html.dark ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+
+/* ── Density overrides ───────────────────────────────────── */
+
+html[data-density="compact"] .px-6  { padding-left: 1rem  !important; padding-right: 1rem  !important; }
+html[data-density="compact"] .py-6  { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
+html[data-density="compact"] .py-4  { padding-top: 0.5rem  !important; padding-bottom: 0.5rem  !important; }
+html[data-density="compact"] .gap-6 { gap: 0.75rem !important; }
+html[data-density="compact"] .gap-4 { gap: 0.5rem  !important; }
+html[data-density="compact"] .mb-8  { margin-bottom: 1rem  !important; }
+html[data-density="compact"] .mb-6  { margin-bottom: 0.75rem !important; }
+
+html[data-density="compact"] .text-sm {
+  font-size: 12px !important;
+}
+
+html[data-density="compact"] .text-xs {
+  font-size: 11px !important;
+}
+
+html[data-density="compact"] .py-4 {
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+}
+
+html[data-density="compact"] .py-3 {
+  padding-top: 0.2rem !important;
+  padding-bottom: 0.2rem !important;
+}
